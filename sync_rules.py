@@ -13,17 +13,20 @@ URL_ADS = "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads
 URL_CN = "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/cn.list"
 
 # ========================================================
-# 2. 香港直連 AI 白名單
+# 2. 香港直連 AI 白名單 (已完整涵蓋 Antigravity 全套網域)
 # ========================================================
 HK_DIRECT_KEYWORDS = [
     # 🌟 Hugging Face 相關 (香港可直連)
     "huggingface.co", "hf.space", "hf.co",
 
-    # 🌟 Google 消費端服務 (香港直連；AI Studio/API 絕不加入此處)
+    # 🌟 Google 消費端與開發服務 (香港已開放直連；AI Studio/API 絕不加入此處)
     "gemini.google", "bard.google.com", "notebooklm.google", "notebook.google.com",
     "flow.google", "labs.google", "jules.google", "opal.google",
-    "gemini.gstatic.com", "antigravity.google", "antigravity-unleash.goog",
-    "stitch.withgoogle.com", "proactivebackend-pa.googleapis.com",
+    "gemini.gstatic.com", "stitch.withgoogle.com", "proactivebackend-pa.googleapis.com",
+    
+    # 🌟 Google Antigravity 全套直連 (香港官方已免 VPN 開放)
+    "antigravity.google", "antigravity-unleash.goog",
+    "antigravity.googleapis.com", "antigravity-pa.googleapis.com",
 
     # 🌟 Microsoft / GitHub Copilot (香港可直連)
     "copilot.com", "copilot-stg.com", "copilot.cloud.microsoft",
@@ -70,7 +73,7 @@ HK_DIRECT_KEYWORDS = [
     "liveperson.net", "lpsnmedia.net", "crixet.com"
 ]
 
-# 通用的 TUN 繞過與本地跳過參數 (補齊 192.0.0.0/24)
+# 通用的 TUN 繞過與本地跳過參數 (Shadowrocket 共用)
 COMMON_SKIP_PROXY = "192.168.0.0/16, 10.0.0.0/8, 172.16.0.0/12, fe80::/10, fc00::/7, localhost, *.local, *.lan, *.internal, e.crashlytics.com, captive.apple.com, sequoia.apple.com, seed-sequoia.siri.apple.com, *.ls.apple.com"
 COMMON_BYPASS_TUN = "10.0.0.0/8,100.64.0.0/10,127.0.0.0/8,169.254.0.0/16,172.16.0.0/12,192.0.0.0/24,192.0.2.0/24,192.88.99.0/24,192.168.0.0/16,198.18.0.0/15,198.51.100.0/24,203.0.113.0/24,233.252.0.0/24,224.0.0.0/4,255.255.255.255/32,::1/128,::ffff:0:0/96,::ffff:0:0:0/96,64:ff9b::/96,64:ff9b:1::/48,100::/64,2001::/32,2001:20::/28,2001:db8::/32,2002::/16,3fff::/20,5f00::/16,fc00::/7,fe80::/10,ff00::/8"
 
@@ -103,7 +106,7 @@ def smart_write_conf(filename, header, body):
     old_no_time = re.sub(r'# Updated: .*\r?\n', '', old_raw).replace('\r\n', '\n').strip()
 
     if new_no_time == old_no_time:
-        print(f"[{filename}] 內容未變更，跳過更新。")
+        print(f"[{filename}] 內容未變更，跳過寫入。")
     else:
         current_time = datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')
         final_content = f"{header.strip()}\n\n# Updated: {current_time}\n{body.strip()}\n"
