@@ -13,18 +13,24 @@ URL_ADS = "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads
 URL_CN = "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/cn.list"
 
 # ========================================================
-# 2. 香港直連 AI 白名單 (已完整涵蓋 Antigravity 全套網域)
+# 2. 香港直連 AI 白名單 (2026-12 最新校準版)
 # ========================================================
 HK_DIRECT_KEYWORDS = [
+    # 🌟 Meta AI & Meta Muse (2026 年 9 月 / 12 月已正式對香港開放免 VPN 直連)
+    "meta.ai", "muse.ai",
+
     # 🌟 Hugging Face 相關 (香港可直連)
     "huggingface.co", "hf.space", "hf.co",
 
-    # 🌟 Google 消費端與開發服務 (香港已開放直連；AI Studio/API 絕不加入此處)
-    "gemini.google", "bard.google.com", "notebooklm.google", "notebook.google.com",
-    "flow.google", "labs.google", "jules.google", "opal.google",
-    "gemini.gstatic.com", "stitch.withgoogle.com", "proactivebackend-pa.googleapis.com",
+    # 🌟 Google 消費端與已開放服務 (香港可直連)
+    # 注意：AI Studio、Gemini API 與 Gemini Notebook (NotebookLM) 個人版尚未對香港開放，絕不加入此處
+    "gemini.google", "bard.google.com", "gemini.gstatic.com",
+    "robinfrontend-pa.googleapis.com", "geller-pa.googleapis.com", "proactivebackend-pa.googleapis.com",
+    "flow.google", "labs.google", "aisandbox-pa.googleapis.com",
+    "jules.google", "opal.google", "stitch.withgoogle.com",
     
-    # 🌟 Google Antigravity 全套直連 (香港官方已免 VPN 開放)
+    # 🌟 Google Antigravity 主體直連 (香港官方已於 2026-12 免 VPN 開放)
+    # 保留 cloudcode-pa / daily-cloudcode-pa 走代理，確保 IDE 內建 Claude 模型仍可使用
     "antigravity.google", "antigravity-unleash.goog",
     "antigravity.googleapis.com", "antigravity-pa.googleapis.com",
 
@@ -40,6 +46,7 @@ HK_DIRECT_KEYWORDS = [
     "poe.com", "poecdn.net",
     "ciciai.com", "cici.com", "ciciaicdn.com", "diabrowser.com", "dola.com",
     "diabrowser.engineering", "sider.ai", "talkai.info",
+    "youmind.com", "youmind.ai", "youmind.site",
 
     # 🌟 開發、編譯 & 本地工具 (香港直連)
     "jetbrains.ai", "grazie.ai", "grazie.aws.intellij.net",
