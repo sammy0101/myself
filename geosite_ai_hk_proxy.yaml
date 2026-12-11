@@ -10,9 +10,6 @@ payload:
 - +.appsgenaiserver-pa.clients.google.com
 - +.appsgenaiserver-pa.clients6.google.com
 - +.appsgenaiserver-pa.googleapis.com
-- +.cloudaicompanion.googleapis.com
-- +.cloudcode-pa.googleapis.com
-- +.daily-cloudcode-pa.googleapis.com
 - +.notebooklm-pa.googleapis.com
 - +.notebooklm.googleapis.com
 - +.openaiapi-site.azureedge.net
@@ -77,7 +74,6 @@ payload:
 - +.generativelanguage.googleapis.com
 - +.ai.meta.com
 - +.aidemos.meta.com
-- +.aicode.googleapis.com
 - +.aida.googleapis.com
 - +.notebooklm.google.com
 - +.makersuite.google.com
