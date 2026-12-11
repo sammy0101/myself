@@ -16,23 +16,24 @@ URL_CN = "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/
 # 2. 香港直連 AI 白名單 (2026-12 最新校準版)
 # ========================================================
 HK_DIRECT_KEYWORDS = [
-    # 🌟 Meta AI & Meta Muse (2026 年 9 月 / 12 月已正式對香港開放免 VPN 直連)
+    # 🌟 Meta AI & Meta Muse (已正式對香港開放免 VPN 直連)
     "meta.ai", "muse.ai",
 
     # 🌟 Hugging Face 相關 (香港可直連)
     "huggingface.co", "hf.space", "hf.co",
 
     # 🌟 Google 消費端與已開放服務 (香港可直連)
-    # 注意：AI Studio、Gemini API 與 Gemini Notebook (NotebookLM) 個人版尚未對香港開放，絕不加入此處
+    # 注意：AI Studio、Gemini API、NotebookLM 與 Android Studio (aida) 尚未全面開放，維持代理
     "gemini.google", "bard.google.com", "gemini.gstatic.com",
     "robinfrontend-pa.googleapis.com", "geller-pa.googleapis.com", "proactivebackend-pa.googleapis.com",
     "flow.google", "labs.google", "aisandbox-pa.googleapis.com",
     "jules.google", "opal.google", "stitch.withgoogle.com",
-    
-    # 🌟 Google Antigravity 主體直連 (香港官方已於 2026-12 免 VPN 開放)
-    # 保留 cloudcode-pa / daily-cloudcode-pa 走代理，確保 IDE 內建 Claude 模型仍可使用
+
+    # 🌟 Google Antigravity & Cloud Code 全套直連 (前後端一致走香港直連，避免分裂 IP 風控)
     "antigravity.google", "antigravity-unleash.goog",
     "antigravity.googleapis.com", "antigravity-pa.googleapis.com",
+    "cloudcode-pa.googleapis.com", "daily-cloudcode-pa.googleapis.com",
+    "cloudaicompanion.googleapis.com", "aicode.googleapis.com",
 
     # 🌟 Microsoft / GitHub Copilot (香港可直連)
     "copilot.com", "copilot-stg.com", "copilot.cloud.microsoft",
