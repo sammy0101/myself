@@ -13,65 +13,71 @@ URL_ADS = "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads
 URL_CN = "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/cn.list"
 
 # ========================================================
-# 2. 香港直連 AI 白名單 (2026-12 最新校準版)
+# 2. 香港直連 AI 白名單 (2026-12 最新校準版 - 採用嚴格網域後綴匹配)
 # ========================================================
 HK_DIRECT_KEYWORDS = [
-    # 🌟 Meta AI & Meta Muse (已正式對香港開放免 VPN 直連)
-    "meta.ai", "muse.ai",
+    # 🌟 Meta AI & Vibes 全套 (已對香港開放免 VPN 直連)
+    "meta.ai", "muse.ai", "vibes.ai", "llama.com",
+    "ai.meta.com", "aidemos.meta.com", "metaaiusercontent.com", "metaaivm.com",
 
     # 🌟 Hugging Face 相關 (香港可直連)
     "huggingface.co", "hf.space", "hf.co",
 
     # 🌟 Google 消費端與已開放服務 (香港可直連)
-    # 注意：AI Studio、Gemini API、NotebookLM 與 Android Studio (aida) 尚未全面開放，維持代理
-    "gemini.google", "bard.google.com", "gemini.gstatic.com",
+    # 注意：AI Studio、Gemini API、NotebookLM (含 labstailwind) 與 aida 尚未開放，維持代理
+    "gemini.google", "gemini.google.com", "bard.google.com", "gemini.gstatic.com",
+    "geminiweb-pa.clients.google.com", "geminiweb-pa.clients6.google.com",
     "robinfrontend-pa.googleapis.com", "geller-pa.googleapis.com", "proactivebackend-pa.googleapis.com",
-    "flow.google", "labs.google", "aisandbox-pa.googleapis.com",
-    "jules.google", "opal.google", "stitch.withgoogle.com",
+    "appsgenaiserver-pa.clients.google.com", "appsgenaiserver-pa.clients6.google.com", "appsgenaiserver-pa.googleapis.com",
+    "flow.google", "labs.google", "labs.google.com", "aisandbox-pa.googleapis.com",
+    "jules.google", "jules.google.com", "opal.google", "opal.google.com", "stitch.withgoogle.com",
+    "g.ai", "gemma.ai",
 
-    # 🌟 Google Antigravity & Cloud Code 全套直連 (前後端一致走香港直連，避免分裂 IP 風控)
-    "antigravity.google", "antigravity-unleash.goog",
-    "antigravity.googleapis.com", "antigravity-pa.googleapis.com",
+    # 🌟 Google Antigravity & Cloud Code 全套直連
+    "antigravity.google", "antigravity.google.com", "antigravity-unleash.goog",
+    "antigravity.googleapis.com", "antigravity-pa.googleapis.com", "antigravity.static.usercontent.goog",
     "cloudcode-pa.googleapis.com", "daily-cloudcode-pa.googleapis.com",
-    "cloudaicompanion.googleapis.com", "aicode.googleapis.com",
+    "cloudaicompanion.googleapis.com",
+    "aicode.googleapis.com", "aicode.clients.google.com", "aicode.clients6.google.com",
 
     # 🌟 Microsoft / GitHub Copilot (香港可直連)
     "copilot.com", "copilot-stg.com", "copilot.cloud.microsoft",
     "githubcopilot.com", "copilot-proxy.githubusercontent.com",
     "copilot-workspace.githubnext.com", "copilotprodattachments.blob.core.windows.net",
     "copilot-telemetry-service.githubusercontent.com", "copilot-telemetry.githubusercontent.com",
-    "copilot.microsoft.com",
+    "copilot.microsoft.com", "production-copilot-host-westus.webpubsub.azure.com",
 
-    # 🌟 搜尋、聚合 & 代理工具 (香港直連)
+    # 🌟 搜尋、聚合 & 瀏覽器工具 (香港直連)
     "pplx.ai", "perplexity.ai", "perplexity.com", "ppl-ai-file-upload.s3.amazonaws.com",
     "poe.com", "poecdn.net",
     "ciciai.com", "cici.com", "ciciaicdn.com", "diabrowser.com", "dola.com",
-    "diabrowser.engineering", "sider.ai", "talkai.info",
+    "diabrowser.engineering", "sider.ai", "talkai.info", "tabbit.ai",
     "youmind.com", "youmind.ai", "youmind.site",
 
-    # 🌟 開發、編譯 & 本地工具 (香港直連)
+    # 🌟 開發、編譯 & 本地工具 (香港直連；opencode.ai 明確排除香港故保留代理)
     "jetbrains.ai", "grazie.ai", "grazie.aws.intellij.net",
-    "cursor.com", "cursor.sh", "cursorapi.com", "cursor-cdn.com",
+    "cursor.com", "cursor.sh", "cursorapi.com", "cursor-cdn.com", "cursorvm.com",
     "trae.ai", "marscode.com", "devin.ai", "coderabbit.ai", "coderabbit.gallery.vsassets.io",
     "codeium.com", "codeiumdata.com", "windsurf.build", "windsurf.com",
     "ollama.com", "lmstudio.ai", "anythingllm.com", "langchain.com",
     "agentclientprotocol.com", "crewai.com", "arena.ai", "openclaw.ai", "clawhub.ai",
-    "chutes.ai",
+    "chutes.ai", "cline.bot", "commandcode.ai", "context7.com",
 
-    # 🌟 API、推理平台與媒體 (香港直連)
+    # 🌟 API、推理平台、評測與媒體 (香港直連)
     "mistral.ai", "cohere.ai", "cohere.com", "groq.com", "cerebras.ai",
     "openrouter.ai", "deepmind.google", "deepmind.com",
-    "elevenlabs.io", "elevenlabs.com", "clipdrop.co",
+    "elevenlabs.io", "elevenlabs.com", "elevenlabsusercontent.com", "clipdrop.co",
     "comfy.org", "comfyregistry.org", "comfyci.org", "openart.ai",
     "midjourney.com", "mozilla.ai", "h2o.ai", "kiro.dev", "lovart.ai",
     "minimax.io", "openspec.dev", "plannotator.ai", "qoder.com",
     "spicywriter.com", "tapnow.ai", "duck.ai", "novelai.net", "dreamgen.com",
     "tripo3d.ai", "notegpt.io", "deepwiki.com", "deepwiki.org",
+    "artificialanalysis.ai", "magnific.com", "nousresearch.com", "typesafe.ai", "undetectable.ai",
 
     # 🌟 主流華人 AI / 助理 (香港直連)
-    "kimi.ai", "moonshot.ai",
+    "kimi.ai", "moonshot.ai", "qwen.ai", "qwen.com", "qwenlm.ai",
 
-    # 🌟 工作流、助理與其它 (香港直連)
+    # 🌟 工作流、助理與其它 (香港直連；grokbot.com 留作代理)
     "dify.ai", "coze.com", "jasper.ai",
     "x.ai", "grok.com", "grok.x.com", "grokipedia.com",
     "gateway.ai.cloudflare.com", "pplx-res.cloudinary.com",
@@ -86,8 +92,17 @@ COMMON_SKIP_PROXY = "192.168.0.0/16, 10.0.0.0/8, 172.16.0.0/12, fe80::/10, fc00:
 COMMON_BYPASS_TUN = "10.0.0.0/8,100.64.0.0/10,127.0.0.0/8,169.254.0.0/16,172.16.0.0/12,192.0.0.0/24,192.0.2.0/24,192.88.99.0/24,192.168.0.0/16,198.18.0.0/15,198.51.100.0/24,203.0.113.0/24,233.252.0.0/24,224.0.0.0/4,255.255.255.255/32,::1/128,::ffff:0:0/96,::ffff:0:0:0/96,64:ff9b::/96,64:ff9b:1::/48,100::/64,2001::/32,2001:20::/28,2001:db8::/32,2002::/16,3fff::/20,5f00::/16,fc00::/7,fe80::/10,ff00::/8"
 
 # ========================================================
-# 3. 輔助函式：檔案比對與安全寫入
+# 3. 輔助函式：網域精準匹配與安全寫入
 # ========================================================
+def is_hk_direct(domain):
+    """嚴格網域後綴比對，防止短網域 (如 x.ai, g.ai, hf.co) 子字串誤殺"""
+    d = domain.lower()
+    for kw in HK_DIRECT_KEYWORDS:
+        k = kw.lower()
+        if d == k or d.endswith("." + k):
+            return True
+    return False
+
 def smart_write(filename, new_content):
     if os.path.exists(filename):
         try:
@@ -150,8 +165,7 @@ def main():
     ai_domains_clash = []
 
     for domain in raw_ai_domains:
-        is_direct = any(kw.lower() in domain.lower() for kw in HK_DIRECT_KEYWORDS)
-        if not is_direct:
+        if not is_hk_direct(domain):
             ai_domains_clean.append(domain)
             ai_domains_clash.append(f"+.{domain}")
 
