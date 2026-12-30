@@ -52,6 +52,7 @@ domain(
     oystermercury.top,
     searchgpt.com,
     sora.com,
+    stitch.google.com,
     suno.ai,
     suno.com,
     syntx.ai,
@@ -82,6 +83,7 @@ domain(
     openaicomproductionae4b.blob.core.windows.net,
     production-openaicom-storage.azureedge.net,
     servd-anthropic-website.b-cdn.net,
+    stitch.googleapis.com,
     webchannel-alkalimakersuite-pa.clients.google.com,
     webchannel-alkalimakersuite-pa.clients6.google.com
 ) -> proxy
